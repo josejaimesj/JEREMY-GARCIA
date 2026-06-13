@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estabilización Sostenible de Suelos Expansivos con Cenizas | Revisión Sistemática</title>
+<meta name="description" content="Página educativa basada en una revisión sistemática sobre la estabilización de suelos arcillosos expansivos con cenizas agrícolas e industriales (RHA, SCBA, SF, CKD, CCR, GGBS).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tierra:#241B12;        /* horizonte profundo */
+  --arcilla:#9C5B33;       /* arcilla CH */
+  --ocre:#C2884E;          /* limo / ocre */
+  --ceniza:#8E8B84;        /* ceniza */
+  --papel:#F3F1EC;         /* papel ceniza claro */
+  --gel:#3E6F66;           /* gel C-S-H (acento) */
+  --gel-claro:#DCE8E4;
+  --linea:#D9D4CA;
+  --texto:#33291E;
+  --display:'Fraunces',serif;
+  --body:'IBM Plex Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--texto);background:var(--papel);line-height:1.65;font-size:17px}
+img{max-width:100%;display:block}
+a{color:var(--gel)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--arcilla)}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;margin:.4rem 0 1rem;color:var(--tierra)}
+h3{font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--tierra)}
+section{padding:80px 0;border-bottom:1px solid var(--linea)}
+.lead{font-size:1.08rem;max-width:46rem}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(243,241,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;max-width:1080px;margin:0 auto}
+.brand{font-family:var(--mono);font-size:.85rem;font-weight:500;color:var(--tierra);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--arcilla)}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{font-size:.86rem;text-decoration:none;color:var(--texto);opacity:.85}
+.links a:hover,.links a:focus-visible{color:var(--gel);opacity:1}
+.menu-btn{display:none;background:none;border:1px solid var(--linea);border-radius:6px;padding:6px 10px;font-family:var(--mono);font-size:.8rem;cursor:pointer;color:var(--texto)}
+@media(max-width:860px){
+  .menu-btn{display:block}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--papel);border-bottom:1px solid var(--linea);flex-direction:column;gap:0;padding:8px 24px 16px}
+  .links.open{display:flex}
+  .links a{padding:9px 0;border-bottom:1px dashed var(--linea)}
+}
+
+/* ---------- HERO ---------- */
+header.hero{position:relative;overflow:hidden;background:var(--tierra);color:var(--papel);border-bottom:none}
+.hero-in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:96px 24px 140px}
+.hero .eyebrow{color:var(--ocre)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.08;margin:.7rem 0 1.1rem;max-width:18ch}
+.hero h1 em{font-style:italic;color:var(--ocre)}
+.hero p{max-width:44rem;color:#D8D2C6;font-size:1.05rem}
+.hero-meta{margin-top:2rem;font-family:var(--mono);font-size:.8rem;color:var(--ceniza);display:flex;flex-wrap:wrap;gap:8px 22px}
+.strata{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:120px;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.4rem}
+.tag{font-family:var(--mono);font-size:.72rem;border:1px solid rgba(243,241,236,.3);border-radius:999px;padding:4px 11px;color:#D8D2C6}
+
+/* ---------- CARDS / GRID ---------- */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:860px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:24px;box-shadow:0 6px 18px rgba(36,27,18,.06)}
+.stat{font-family:var(--display);font-size:2.3rem;font-weight:700;color:var(--gel);line-height:1}
+.stat small{font-size:1rem;font-weight:500;color:var(--ceniza)}
+.card .lbl{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--arcilla);margin-bottom:8px}
+.card p{font-size:.92rem;margin-top:8px;color:#5A4F40}
+
+/* ---------- FIGURES ---------- */
+figure.photo{border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:#E6E2D9;box-shadow:0 8px 22px rgba(36,27,18,.08)}
+figure.photo img{width:100%;height:280px;object-fit:cover}
+figure.photo figcaption{font-family:var(--mono);font-size:.74rem;color:var(--ceniza);padding:10px 14px;background:#fff}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+
+/* ---------- METODOLOGÍA (PRISMA) ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:paso}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:20px;position:relative}
+.step::before{counter-increment:paso;content:counter(paso,decimal-leading-zero);font-family:var(--mono);font-size:.75rem;color:var(--gel);display:block;margin-bottom:6px}
+.step h3{font-size:1rem;margin-bottom:6px}
+.step p{font-size:.86rem;color:#5A4F40}
+
+/* ---------- TABLA ESTABILIZADORES ---------- */
+.ash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.ash-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.ash-grid{grid-template-columns:1fr}}
+.ash{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:20px;box-shadow:0 6px 18px rgba(36,27,18,.05)}
+.ash .sigla{font-family:var(--mono);font-weight:500;font-size:.8rem;background:var(--gel-claro);color:var(--gel);border-radius:6px;padding:3px 9px;display:inline-block}
+.ash h3{margin:10px 0 4px;font-size:1.05rem}
+.ash .morf{font-size:.84rem;color:#5A4F40}
+.ash .oxid{font-family:var(--mono);font-size:.78rem;margin-top:10px;border-top:1px dashed var(--linea);padding-top:10px;color:var(--tierra)}
+
+/* ---------- BARRAS ---------- */
+.chart{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:26px;box-shadow:0 6px 18px rgba(36,27,18,.06)}
+.chart h3{margin-bottom:4px}
+.chart .sub{font-size:.85rem;color:var(--ceniza);margin-bottom:18px}
+.bar-row{display:grid;grid-template-columns:140px 1fr 90px;align-items:center;gap:12px;margin:10px 0;font-size:.85rem}
+@media(max-width:560px){.bar-row{grid-template-columns:96px 1fr 76px;font-size:.78rem}}
+.bar-row .nm{font-family:var(--mono)}
+.track{background:#EFEce4;border-radius:6px;height:18px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--ocre),var(--arcilla));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.fill.gel{background:linear-gradient(90deg,#5d9387,var(--gel))}
+.fill.gris{background:linear-gradient(90deg,#B5B2AA,var(--ceniza))}
+.val{font-family:var(--mono);font-size:.78rem;text-align:right;color:var(--tierra)}
+.nota{font-size:.8rem;color:var(--ceniza);margin-top:14px;border-top:1px dashed var(--linea);padding-top:10px}
+
+/* ---------- TIMELINE ---------- */
+.tl{position:relative;margin-top:1.5rem;padding-left:26px;border-left:2px solid var(--linea)}
+.tl-item{position:relative;padding:0 0 30px 18px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-34px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--gel);border:3px solid var(--papel);box-shadow:0 0 0 2px var(--gel)}
+.tl-item .t{font-family:var(--mono);font-size:.75rem;color:var(--arcilla);text-transform:uppercase;letter-spacing:.08em}
+.tl-item h3{font-size:1.05rem;margin:4px 0}
+.tl-item p{font-size:.92rem;color:#5A4F40;max-width:42rem}
+
+/* ---------- CONCLUSIONES ---------- */
+.concl{counter-reset:c;display:grid;gap:14px}
+.concl li{list-style:none;background:#fff;border:1px solid var(--linea);border-left:4px solid var(--gel);border-radius:10px;padding:18px 20px 18px 56px;position:relative;font-size:.95rem}
+.concl li::before{counter-increment:c;content:counter(c);position:absolute;left:18px;top:16px;font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ocre)}
+
+/* ---------- REFERENCIAS ---------- */
+.refs{font-size:.85rem;display:grid;gap:10px}
+.refs div{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:13px 16px}
+.refs span{font-family:var(--mono);color:var(--gel);margin-right:8px}
+
+/* ---------- IA / FOOTER ---------- */
+.ia{background:var(--gel-claro);border:1px solid #BCD2CB;border-radius:14px;padding:24px;font-size:.92rem}
+footer{background:var(--tierra);color:#C9C2B4;padding:44px 0;font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:var(--ocre)}
+
+/* ---------- TOP BTN / REVEAL ---------- */
+#top-btn{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:none;background:var(--gel);color:#fff;font-size:1.15rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;box-shadow:0 6px 16px rgba(36,27,18,.25)}
+#top-btn.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--gel);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .fill{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navegación principal">
+  <div class="nav-in">
+    <a class="brand" href="#inicio">suelos<b>+</b>cenizas</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links">Menú ☰</button>
+    <div class="links" id="links">
+      <a href="#resumen">Resumen</a>
+      <a href="#problema">Problema</a>
+      <a href="#metodologia">Metodología</a>
+      <a href="#estabilizadores">Estabilizadores</a>
+      <a href="#hallazgos">Hallazgos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#conclusiones">Conclusiones</a>
+      <a href="#referencias">Referencias</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-in">
+    <span class="eyebrow">Revisión sistemática · Geotecnia sostenible</span>
+    <h1>Cuando el suelo se mueve, la <em>ceniza</em> lo estabiliza</h1>
+    <p>Una revisión bibliográfica sobre el uso de cenizas agrícolas e industriales —residuos que normalmente terminan en vertederos— como agentes ecológicos para estabilizar suelos arcillosos expansivos de alta plasticidad.</p>
+    <div class="tags">
+      <span class="tag">Suelos expansivos</span><span class="tag">RHA · SCBA · SF</span><span class="tag">CKD · CCR · GGBS</span><span class="tag">Metodología PRISMA</span><span class="tag">ODS 9 · 11 · 12</span>
+    </div>
+    <div class="hero-meta">
+      <span>Autor: Jeremy Sebastián García Navarrete</span>
+      <span>Escuela de Ingeniería · Universidad del Valle, Cali</span>
+    </div>
+  </div>
+  <svg class="strata" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,15 480,60 720,42 C960,24 1200,55 1440,38 L1440,120 L0,120 Z" fill="#9C5B33" opacity=".55"/>
+    <path d="M0,68 C260,45 520,86 760,70 C1000,54 1240,84 1440,66 L1440,120 L0,120 Z" fill="#C2884E" opacity=".6"/>
+    <path d="M0,95 C300,78 620,108 900,96 C1140,86 1320,104 1440,94 L1440,120 L0,120 Z" fill="#F3F1EC"/>
+  </svg>
+</header>
+
+<main>
+
+<!-- 2. RESUMEN VISUAL -->
+<section id="resumen">
+  <div class="wrap">
+    <span class="eyebrow">Resumen visual</span>
+    <h2>El problema en cifras, la solución en residuos</h2>
+    <p class="lead">La revisión sintetiza estudios experimentales que sustituyen cemento y cal por seis subproductos agroindustriales. Tres números resumen lo que encontró la literatura:</p>
+    <div class="grid g3 reveal" style="margin-top:28px">
+      <div class="card"><div class="lbl">Plasticidad (IP)</div><div class="stat">−74.76<small>%</small></div><p>Reducción del índice de plasticidad de la arcilla CH al añadir 9% de escoria de alto horno (GGBS): de 29.6% a 7.47%.</p></div>
+      <div class="card"><div class="lbl">Resistencia (UCS)</div><div class="stat">×12.8<small> veces</small></div><p>La resistencia a compresión inconfinada pasa de 123.61 kPa (suelo sin tratar, 30 días) a 1582.91 kPa con 9% de GGBS.</p></div>
+      <div class="card"><div class="lbl">Expansión libre (FSI)</div><div class="stat">57 → 37.77<small>%</small></div><p>El índice de expansión libre disminuye con 9% de GGBS, mientras el límite de contracción sube a 31.49%.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROBLEMA -->
+<section id="problema">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">El problema</span>
+      <h2>Arcillas que se hinchan y contraen</h2>
+      <p>Los suelos arcillosos expansivos —frecuentemente clasificados como arcillas de alta plasticidad (CH)— contienen minerales del grupo de la montmorillonita. Ante cambios de humedad, sufren variaciones volumétricas severas: ciclos de expansión y contracción que agrietan pavimentos y cimentaciones.</p>
+      <p style="margin-top:12px">Países como India, Estados Unidos, Australia y el Reino Unido, junto con regiones de África, reportan pérdidas millonarias anuales por este fenómeno. La estabilización tradicional con cemento Portland y cal funciona, pero arrastra una alta huella de carbono y costos elevados — de ahí el interés por alternativas ecorresponsables alineadas con los ODS 9, 11 y 12 de la ONU.</p>
+    </div>
+    <figure class="photo reveal">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=70" alt="Obra de infraestructura vial en construcción, contexto donde los suelos expansivos generan daños" loading="lazy" onerror="this.closest('figure').style.display='none'">
+      <figcaption>La infraestructura vial es la principal afectada por la inestabilidad volumétrica de las arcillas.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. METODOLOGÍA -->
+<section id="metodologia">
+  <div class="wrap">
+    <span class="eyebrow">Metodología</span>
+    <h2>Una revisión guiada por PRISMA</h2>
+    <p class="lead">La selección de estudios siguió el flujo metodológico PRISMA, con búsquedas booleanas en bases indexadas y rastreo cruzado de citas.</p>
+    <div class="steps reveal" style="margin-top:26px">
+      <div class="step"><h3>Búsqueda en bases indexadas</h3><p>Scopus, ScienceDirect, IEEE Xplore y Google Scholar, con foco en geotecnia de pavimentos y subrasantes finas.</p></div>
+      <div class="step"><h3>Ecuaciones de búsqueda</h3><p>Operadores AND/OR con términos como "expansive soils", "rice husk ash", "GGBS", "UCS" y "Atterberg limits".</p></div>
+      <div class="step"><h3>Inclusión y exclusión</h3><p>Solo estudios revisados por pares con caracterización química y ensayos geotécnicos estándar; se excluyen tesis no publicadas y reportes comerciales.</p></div>
+      <div class="step"><h3>Rastreo de citas y síntesis</h3><p>Citación hacia atrás y adelante, más matrices de extracción de datos para comparar propiedades físico-químicas entre autores.</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card"><div class="lbl">Suelo estudiado · India</div><p style="margin:0"><b>Suelo orgánico residual basáltico</b> (Hingna Nagpur): Gs 2.35 · LL 50% · LP 28.67% · IP 21.53%.</p></div>
+      <div class="card"><div class="lbl">Suelo estudiado · Malasia</div><p style="margin:0"><b>Arcilla expansiva CH</b> (Pahang): Gs 2.71 · LL 51.70% · IP 29.60% · FSI 57%. Mineralogía con cuarzo, ilita, caolinita y montmorillonita.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ESTABILIZADORES -->
+<section id="estabilizadores">
+  <div class="wrap">
+    <span class="eyebrow">Los seis estabilizadores</span>
+    <h2>De residuo a aditivo puzolánico</h2>
+    <p class="lead">El origen del subproducto define su morfología y su composición de óxidos — y con ello, su reactividad puzolánica.</p>
+    <div class="ash-grid reveal" style="margin-top:26px">
+      <div class="ash"><span class="sigla">RHA</span><h3>Ceniza de cascarilla de arroz</h3><p class="morf">Partícula altamente irregular y porosa.</p><p class="oxid">SiO₂ 75.20 – 90.03%</p></div>
+      <div class="ash"><span class="sigla">SCBA</span><h3>Ceniza de bagazo de caña</h3><p class="morf">Fibrosa y de morfología variable.</p><p class="oxid">SiO₂ 70.87% · Al₂O₃ 9.12% · CaO 8.84%</p></div>
+      <div class="ash"><span class="sigla">SF</span><h3>Humo de sílice</h3><p class="morf">Esférica y lisa, de alta finura.</p><p class="oxid">SiO₂ 74.02%</p></div>
+      <div class="ash"><span class="sigla">CKD</span><h3>Polvo de horno de cemento</h3><p class="morf">Rugosa e irregular.</p><p class="oxid">CaO 45.82% · SiO₂ 9.23%</p></div>
+      <div class="ash"><span class="sigla">CCR</span><h3>Residuo de carburo de calcio</h3><p class="morf">Irregular, rica en portlandita.</p><p class="oxid">CaO 42.14% · SiO₂ 40.72%</p></div>
+      <div class="ash"><span class="sigla">GGBS</span><h3>Escoria granulada de alto horno</h3><p class="morf">Vítrea y angular.</p><p class="oxid">CaO 37.28% · SiO₂ 34.60% · Al₂O₃ 16.86%</p></div>
+    </div>
+    <div class="split" style="margin-top:34px">
+      <figure class="photo reveal">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70" alt="Campo agrícola al atardecer, origen de subproductos como la cascarilla de arroz y el bagazo de caña" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption>Cascarilla de arroz y bagazo de caña: biomasa agrícola que, incinerada, se convierte en ceniza puzolánica.</figcaption>
+      </figure>
+      <figure class="photo reveal">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=70" alt="Ingeniero realizando trabajo técnico de laboratorio e industria, fuente de subproductos como escoria y humo de sílice" loading="lazy" onerror="this.closest('figure').style.display='none'">
+        <figcaption>La industria pesada aporta GGBS, SF, CKD y CCR, ricos en calcio y sílice reactiva.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6. HALLAZGOS -->
+<section id="hallazgos">
+  <div class="wrap">
+    <span class="eyebrow">Principales hallazgos</span>
+    <h2>Lo que dice la evidencia experimental</h2>
+    <div class="grid g2" style="margin-top:26px">
+
+      <div class="chart reveal">
+        <h3>Resistencia UCS a 30 días de curado</h3>
+        <p class="sub">Dosis del 9% de aditivo · valores en kPa</p>
+        <div class="bar-row"><span class="nm">GGBS</span><div class="track"><div class="fill gel" data-w="100"></div></div><span class="val">1582.91</span></div>
+        <div class="bar-row"><span class="nm">CCR</span><div class="track"><div class="fill gel" data-w="81.7"></div></div><span class="val">1293.70</span></div>
+        <div class="bar-row"><span class="nm">SF</span><div class="track"><div class="fill gel" data-w="78.2"></div></div><span class="val">1238.29</span></div>
+        <div class="bar-row"><span class="nm">RHA</span><div class="track"><div class="fill gel" data-w="75.9"></div></div><span class="val">1201.11</span></div>
+        <div class="bar-row"><span class="nm">Sin tratar</span><div class="track"><div class="fill gris" data-w="7.8"></div></div><span class="val">123.61</span></div>
+        <p class="nota">El suelo sin tratar apenas pasa de 114.64 kPa (día 1) a 123.61 kPa (día 30); los tratados crecen exponencialmente con el curado.</p>
+      </div>
+
+      <div class="chart reveal">
+        <h3>Índice de plasticidad con 9% de GGBS</h3>
+        <p class="sub">Arcilla CH de Pahang · valores en %</p>
+        <div class="bar-row"><span class="nm">IP original</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">29.60</span></div>
+        <div class="bar-row"><span class="nm">IP tratado</span><div class="track"><div class="fill gel" data-w="25.2"></div></div><span class="val">7.47</span></div>
+        <div class="bar-row"><span class="nm">FSI original</span><div class="track"><div class="fill" data-w="100"></div></div><span class="val">57.00</span></div>
+        <div class="bar-row"><span class="nm">FSI tratado</span><div class="track"><div class="fill gel" data-w="66.3"></div></div><span class="val">37.77</span></div>
+        <p class="nota">La GGBS al 9% logra la mayor reducción del límite líquido (−37.66% neto); la RHA en dosis bajas es la menos activa sobre el LL (−2.80% con 3%).</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="lbl">Compactación Proctor</div>
+        <h3>Más agua óptima, menor densidad seca</h3>
+        <p>De forma unánime, las cenizas elevan la Humedad Óptima de Compactación (con 9% de GGBS: del 38.00% al 46.27%) y reducen la Densidad Seca Máxima (de 1.25 a 1.12 g/cm³). La causa: su alta finura y porosidad demandan más agua para lubricación y para activar las reacciones de hidratación. El CKD induce los menores cambios de densidad.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="lbl">Corte triaxial y CBR</div>
+        <h3>Fricción de hasta 54° y un óptimo del 15%</h3>
+        <p>Los ensayos triaxiales CIU registran un ángulo de fricción interna de hasta 54.00° con humo de sílice, por rozamiento y enclavamiento de partículas finas. En mezclas RHA+SCBA, el CBR sube hasta un máximo de 2.32% con 15% de adición; superado ese óptimo, el exceso de ceniza no reactiva actúa como llenante suelto y degrada la cohesión.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 7. PROCESO / TIMELINE -->
+<section id="proceso">
+  <div class="wrap">
+    <span class="eyebrow">El proceso, paso a paso</span>
+    <h2>¿Cómo estabiliza la ceniza a la arcilla?</h2>
+    <div class="tl reveal">
+      <div class="tl-item"><span class="t">Horas iniciales</span><h3>Intercambio catiónico</h3><p>Los iones de calcio (Ca²⁺) del aditivo reducen el espesor de la capa doble difusa que rodea las partículas de arcilla.</p></div>
+      <div class="tl-item"><span class="t">Primeros días</span><h3>Floculación</h3><p>Las partículas finas se agrupan en agregados más gruesos: cae el índice de plasticidad y mejora la trabajabilidad del suelo.</p></div>
+      <div class="tl-item"><span class="t">Curado en progreso</span><h3>Reacciones puzolánicas</h3><p>La sílice y la alúmina amorfa de la ceniza se disuelven en el medio alcalino y reaccionan con el calcio disponible.</p></div>
+      <div class="tl-item"><span class="t">≈ 30 días</span><h3>Geles cementantes C-S-H y C-A-H</h3><p>Los geles de silicato y aluminato de calcio hidratado precipitan y cementan los poros: la matriz se rigidiza y la UCS supera los 1500 kPa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONCLUSIONES -->
+<section id="conclusiones">
+  <div class="wrap">
+    <span class="eyebrow">Conclusiones</span>
+    <h2>Cinco ideas para llevarse</h2>
+    <ul class="concl reveal" style="margin-top:24px">
+      <li>Reutilizar cenizas agrícolas e industriales (RHA, SCBA, SF, CKD, CCR, GGBS) es una alternativa geotécnica altamente efectiva contra la expansión e inestabilidad volumétrica de arcillas de alta plasticidad.</li>
+      <li>La GGBS al 9% es el agente más eficiente en reducir la plasticidad (−74.76% del IP), gracias al intercambio catiónico rápido y la floculación de la estructura arcillosa.</li>
+      <li>Estos subproductos incrementan la humedad óptima de compactación y reducen la densidad seca máxima, por su gran superficie específica y la demanda de agua de las reacciones puzolánicas.</li>
+      <li>La ganancia de resistencia depende del curado: a 30 días, los geles C-S-H y C-A-H permiten superar 1500 kPa de UCS y alcanzar ángulos de fricción de hasta 54°.</li>
+      <li>Existe un contenido óptimo de aditivo (p. ej. 15% en mezclas RHA-SCBA); superarlo degrada el CBR, por lo que la caracterización de laboratorio previa es obligatoria.</li>
+    </ul>
+    <div class="card" style="margin-top:22px"><div class="lbl">Vacíos de investigación</div><p style="margin:0">La literatura aún carece de tramos de prueba a escala real bajo tránsito e intemperismo continuo, y la variabilidad química de las cenizas agrícolas (según suelo y método de incineración) dificulta su estandarización normativa global.</p></div>
+  </div>
+</section>
+
+<!-- 9. REFERENCIAS -->
+<section id="referencias">
+  <div class="wrap">
+    <span class="eyebrow">Referencias principales</span>
+    <h2>Fuentes destacadas de la revisión</h2>
+    <div class="refs reveal" style="margin-top:22px">
+      <div><span>[1]</span>Saxena et al. (2024). Improving Soil Properties for Construction Usage with Fly Ash and Rice Husk Ash. <i>E3S Web of Conferences</i> 507.</div>
+      <div><span>[2]</span>Atef & Hossain (2025). Sustainable Soil Reinforcement by Maximizing Geotechnical Performance with Rice Husk Ash in Subgrade Layers. <i>Materials</i> 18, 873.</div>
+      <div><span>[3]</span>Yadav, Tiwari & Singh (2024). A Review: Soil Stabilisation Using Agricultural Waste and Cementitious Material. <i>IJRASET</i> 12(II).</div>
+      <div><span>[4]</span>Soni et al. (2024). Soil Stabilization Using Rice Husk Ash and Sugarcane Bagasse Ash. <i>IJRASET</i> 12(V).</div>
+      <div><span>[5]</span>Almuaythir et al. (2024). Sustainable soil stabilization using industrial waste ash: Enhancing expansive clay properties. <i>Heliyon</i> 10, e39124.</div>
+      <div><span>[6]</span>Tarhuni, Uddin & Hossain (2024). Sustainable Soil Stabilization Approach Utilizing Rice Husk Ash and Hydrated Lime. <i>Advances in Civil Engineering</i>, 8205679.</div>
+      <div><span>[7]</span>Munirwan et al. (2021). Study of coffee husk ash addition for clay soil stabilization. <i>IOP Conf. Series: MSE</i> 1087.</div>
+      <div><span>[8]</span>Munirwan et al. (2023). The application of coffee husk ash to improve compaction characteristics of clay soil. <i>IOP Conf. Series: EES</i> 1140.</div>
+      <div><span>[9]</span>Anees et al. (2025). Soil Stabilization using Coffee Husk Ash and Lime. <i>IJRASET</i> 13(III).</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. NOTA SOBRE ESTA ADAPTACIÓN -->
+<section id="nota-ia" style="border-bottom:none">
+  <div class="wrap">
+    <span class="eyebrow">Transparencia</span>
+    <h2>Sobre esta página</h2>
+    <div class="ia reveal">
+      <p><b>Nota de adaptación:</b> esta página web es una versión educativa y resumida del artículo de revisión sistemática original. Los textos fueron reorganizados y simplificados para divulgación, conservando los datos técnicos reportados por la literatura citada. En su elaboración se emplearon herramientas de inteligencia artificial como apoyo de redacción y maquetación, bajo revisión humana. Para fines académicos, consulte siempre el documento original y sus referencias.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Jeremy Sebastián García Navarrete · Universidad del Valle, Cali, Colombia</span>
+    <span>Geotecnia sostenible · ODS 9, 11 y 12 · <a href="#inicio">Volver al inicio</a></span>
+  </div>
+</footer>
+
+<button id="top-btn" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+<script>
+// Menú móvil
+const btn=document.getElementById('menu-btn'),links=document.getElementById('links');
+btn.addEventListener('click',()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');btn.setAttribute('aria-expanded','false')}));
+
+// Botón volver arriba
+const top=document.getElementById('top-btn');
+window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>500),{passive:true});
+top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// Animaciones de aparición + barras
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')}
+</script>
+</body>
+</html>
